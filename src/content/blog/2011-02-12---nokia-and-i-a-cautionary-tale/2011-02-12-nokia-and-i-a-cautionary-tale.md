@@ -29,7 +29,7 @@ I've been following the ongoing saga of Nokia's slow fall from grace for some ti
     
 When I think back it seems like an impossibly long time ago that people marvelled at Nokia as kings of the user interface. I realised that looking through the history of my experiences with Nokia shows problems that started before the iPhone hit the market and are rooted in taking your consumers for granted.
       
-##Love At First Ring
+## Love At First Ring
       
 <img src="/wp-content/uploads/2011/02/nokia_3210.jpg" />
 
@@ -43,10 +43,10 @@ I could barely afford the contract as it was, but when I saw the sleek and sexy 
       
 When it finally died I replaced it with a 3310 which was the same only better. I kept it until it died shunning such decadence as colour screens and polyphonic ringtones as the frivolous distractions they so clearly were.
 
-##The Finnish Rebellion
+## The Finnish Rebellion
 Some years down the line the company I worked for were bought by German engineering behemoth Siemens. As a result everyone had to hand in their corporate issue Nokia mobile phones and get a shiny new Siemens mobile phone. The backlash was huge. People flat out refused to to return their Nokias others went out and bought replacement Nokias with their own money. The clunky Teutonic user interface of the Siemens phones seemed stone age by comparison and besides every desk in the building featured the ubiquitous Nokia charger.
 
-##Smartphone Hell</b>
+## Smartphone Hell
 <img src="/wp-content/uploads/2011/02/nokia-n73-00.jpg" />
 
 Tempted by the prospect of a 2 (count 'em) megapixel camera I defected to a Sony Ericsson K750i for my personal phone. It had plenty of snazzy features, and it was a good phone, but it didn't have the battery life and snappy streamlined interface of my old 3310, or my corporate low end Nok. 
@@ -63,7 +63,7 @@ To give you an impression of how much I hated this phone, my wife banned the sub
   
 Maybe it was just a duff model. I asked around. A friend who shelled out for the even more expensive flagship N95 told me that when his contract expired he was planning to hit it with a hammer and then burn it in the garden. 
 
-##Running to Standstill 
+## Running to Standstill 
 When the iPhone was released in 2007 the world changed. I was surprised to discover that the iPhone 2G specs weren't a patch on my year old N73 (no 3G, worse camera, no flash, no SD card, no front facing camera), but the difference was that suddenly everything worked, e-mail and web browsing were a pleasure. 
 
 <img src="/wp-content/uploads/2011/02/nokia-5800-xpressmusic-2.jpg" />
@@ -76,7 +76,7 @@ Though each successive generation was heralded as the iPhone killer, four year
 
 How were these things even selling? I asked myself.
 
-##Backlash Begins
+## Backlash Begins
 I started to understand what the answer might be when I went into town to look at the brand new Android phone the G1. I asked if I could try it and the guy in the shop said no. I asked how he expected to sell any. He said &#8220;Most people either know what they want from TV advertising, or else they buy what the sales assistant tells them to buy&#8221;. When you couple this with the fact that most newspaper phone reviewers don't bother to test phones (they essentially republish bits of the press release and rate it according to the specs) and you can see how these pieces of junk get into the hands of a lot of people. 
 
 The thing that seems to have passed Nokia by is that these phones are being sold to people not statistics. A two year contract is a very long time to be stuck with a device that you hate and by the end of that period you are going to be pretty pissed. When I traded my n73 for an Android phone I made a promise to myself that I wouldn't buy another Nokia mobile phone without very good reason and I don't doubt that there are millions of people who feel the same way. Perhaps this is what Strephen Elop means when he talks about Nokia loosing mindshare in the mobile market. 
