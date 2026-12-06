@@ -1,0 +1,112 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import { formatShortDate, getPublishedPosts, type PostSummary } from '../lib/posts';
+import { SITE } from '../lib/site';
+import photo from '../assets/photo.jpg';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post, index) => ({
+    params: { slug: post.slug },
+    props: {
+      post,
+      newerPost: index > 0 ? posts[index - 1] : null,
+      olderPost: index < posts.length - 1 ? posts[index + 1] : null,
+    },
+  }));
+}
+
+interface Props {
+  post: PostSummary;
+  newerPost: PostSummary | null;
+  olderPost: PostSummary | null;
+}
+
+const { post, newerPost, olderPost } = Astro.props;
+const { Content } = await render(post.entry);
+---
+
+<BaseLayout
+  title={`${post.title} | ${SITE.title}`}
+  description={post.excerpt}
+  canonicalPath={post.url}
+  ogType="article"
+>
+  <article class="container--narrow page-section">
+    <a href="/" class="back-link">
+      <span aria-hidden="true">←</span> All articles
+    </a>
+
+    <header class="article-header">
+      <div class="post-meta">
+        {
+          post.category && (
+            <a href={`/categories/${post.category.slug}/`} class="category-pill">
+              {post.category.label}
+            </a>
+          )
+        }
+        <time datetime={post.date.toISOString()}>{formatShortDate(post.date)}</time>
+        <span>{post.readingTime} min read</span>
+      </div>
+      <h1 class="article-header__title">{post.title}</h1>
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    {
+      post.tags.length > 0 && (
+        <ul class="tag-list" role="list" aria-label="Article tags">
+          {post.tags.map((tag) => (
+            <li>
+              <a href={`/tags/${tag.slug}/`} class="tag-chip">
+                #{tag.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+
+    <aside class="author-card" aria-label="About the author">
+      <Image
+        src={photo}
+        width={128}
+        height={128}
+        alt={SITE.author}
+        class="author-card__avatar"
+      />
+      <div class="author-card__info">
+        <p class="author-card__name">{SITE.author}</p>
+        <p class="author-card__subtitle">{SITE.subtitle}</p>
+      </div>
+      <SocialLinks />
+    </aside>
+
+    {
+      (newerPost || olderPost) && (
+        <nav class="adjacent-nav" aria-label="Adjacent articles">
+          {olderPost ? (
+            <a href={olderPost.url} class="adjacent-nav__card">
+              <span class="adjacent-nav__label">← Older article</span>
+              <span class="adjacent-nav__title">{olderPost.title}</span>
+            </a>
+          ) : (
+            <div />
+          )}
+          {newerPost && (
+            <a href={newerPost.url} class="adjacent-nav__card adjacent-nav__card--next">
+              <span class="adjacent-nav__label">Newer article →</span>
+              <span class="adjacent-nav__title">{newerPost.title}</span>
+            </a>
+          )}
+        </nav>
+      )
+    }
+  </article>
+</BaseLayout>

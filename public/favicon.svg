@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Nick Long monogram">
+  <style>
+    rect { fill: #faf8f5; stroke: #e5ded4; }
+    text { fill: #1c1917; }
+    .dot { fill: #b44717; }
+    @media (prefers-color-scheme: dark) {
+      rect { fill: #1d1b18; stroke: #302c26; }
+      text { fill: #f3eee7; }
+      .dot { fill: #eb8c58; }
+    }
+  </style>
+  <rect x="2" y="2" width="60" height="60" rx="14" stroke-width="2" />
+  <text x="29" y="42" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="27" letter-spacing="-1">NL</text>
+  <circle class="dot" cx="50" cy="40" r="3.5" />
+</svg>

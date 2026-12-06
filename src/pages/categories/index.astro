@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getAllCategories, getPublishedPosts } from '../../lib/posts';
+import { SITE } from '../../lib/site';
+
+const posts = await getPublishedPosts();
+const categories = getAllCategories(posts);
+---
+
+<BaseLayout
+  title={`Categories | ${SITE.title}`}
+  description={`Browse all ${categories.length} article categories on ${SITE.title}.`}
+  canonicalPath="/categories/"
+>
+  <section class="container page-section">
+    <header class="page-header">
+      <h1 class="page-header__title">Categories</h1>
+      <p class="page-header__subtitle">
+        {categories.length} categories across {posts.length} published articles.
+      </p>
+    </header>
+
+    <ul class="taxonomy-grid" role="list">
+      {
+        categories.map((cat) => (
+          <li>
+            <a href={`/categories/${cat.slug}/`} class="taxonomy-card">
+              <span class="taxonomy-card__name">{cat.label}</span>
+              <span class="taxonomy-card__count">{cat.count}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</BaseLayout>

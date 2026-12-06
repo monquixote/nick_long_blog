@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import {
+  getAllTags,
+  getPublishedPosts,
+  type TaxonomyGroup,
+} from '../../lib/posts';
+import { SITE } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  const tags = getAllTags(posts);
+
+  return tags.map((tag) => ({
+    params: { tag: tag.slug },
+    props: { tag },
+  }));
+}
+
+interface Props {
+  tag: TaxonomyGroup;
+}
+
+const { tag } = Astro.props;
+---
+
+<BaseLayout
+  title={`#${tag.label} | Tags | ${SITE.title}`}
+  description={`${tag.count} article${tag.count === 1 ? '' : 's'} tagged ${tag.label}.`}
+  canonicalPath={`/tags/${tag.slug}/`}
+>
+  <section class="container--narrow page-section">
+    <a href="/tags/" class="back-link">
+      <span aria-hidden="true">←</span> All tags
+    </a>
+
+    <header class="page-header">
+      <h1 class="page-header__title">#{tag.label}</h1>
+      <p class="page-header__subtitle">
+        {tag.count} article{tag.count === 1 ? '' : 's'}
+      </p>
+    </header>
+
+    <ul class="post-list" role="list">
+      {
+        tag.posts.map((post) => (
+          <li>
+            <PostCard post={post} headingLevel={2} showFullDate={true} />
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</BaseLayout>

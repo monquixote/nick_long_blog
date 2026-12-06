@@ -1,0 +1,254 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import {
+  formatShortDate,
+  getAllCategories,
+  getPublishedPosts,
+  type PostSummary,
+} from '../lib/posts';
+import { SITE } from '../lib/site';
+import photo from '../assets/photo.jpg';
+
+const posts = await getPublishedPosts();
+const latestPost = posts[0];
+const categories = getAllCategories(posts);
+const topCategories = categories.slice(0, 7);
+
+const postsByYear = Array.from(
+  posts.reduce((acc, post) => {
+    const group = acc.get(post.year) ?? [];
+    group.push(post);
+    acc.set(post.year, group);
+    return acc;
+  }, new Map<number, PostSummary[]>())
+).sort((a, b) => b[0] - a[0]);
+---
+
+<BaseLayout title={SITE.title} description={SITE.description}>
+  <section class="hero">
+    <div class="container hero__grid">
+      <Image
+        src={photo}
+        width={224}
+        height={224}
+        fetchpriority="high"
+        alt={SITE.author}
+        class="hero__portrait"
+      />
+      <div class="hero__content">
+        <p class="hero__eyebrow">{SITE.subtitle}</p>
+        <h1 class="hero__title">{SITE.author}</h1>
+        <p class="hero__bio">
+          Software engineer and guitarist writing about technology, audio, music,
+          games, and the occasional side project.
+        </p>
+        <SocialLinks />
+      </div>
+    </div>
+  </section>
+
+  {
+    latestPost && (
+      <section class="featured-section" aria-labelledby="latest-heading">
+        <div class="container">
+          <p id="latest-heading" class="section-kicker">
+            Latest article
+          </p>
+          <article class="featured-card">
+            <div class="post-meta">
+              <time datetime={latestPost.date.toISOString()}>
+                {formatShortDate(latestPost.date)}
+              </time>
+              {latestPost.category && (
+                <a
+                  href={`/categories/${latestPost.category.slug}/`}
+                  class="category-pill"
+                >
+                  {latestPost.category.label}
+                </a>
+              )}
+              <span>{latestPost.readingTime} min read</span>
+            </div>
+            <h2 class="featured-card__title">
+              <a href={latestPost.url}>{latestPost.title}</a>
+            </h2>
+            <p class="featured-card__excerpt">{latestPost.excerpt}</p>
+            <a href={latestPost.url} class="featured-card__cta">
+              Read article <span aria-hidden="true">→</span>
+            </a>
+          </article>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="page-section" aria-labelledby="archive-heading">
+    <div class="container">
+      <div class="archive-controls">
+        <div class="archive-controls__top">
+          <h2 id="archive-heading" class="archive-controls__heading">
+            All articles
+            <span class="archive-controls__count" data-archive-count>
+              ({posts.length})
+            </span>
+          </h2>
+
+          <div class="archive-search">
+            <label for="archive-search" class="archive-search__label">
+              Filter by title or topic
+            </label>
+            <input
+              id="archive-search"
+              type="search"
+              class="archive-search__input"
+              placeholder="Search articles…"
+              autocomplete="off"
+              data-archive-search
+            />
+          </div>
+        </div>
+
+        <ul class="filter-pills" role="list" aria-label="Filter by category">
+          <li>
+            <button
+              type="button"
+              class="filter-pill"
+              aria-pressed="true"
+              data-category-filter="all"
+            >
+              All ({posts.length})
+            </button>
+          </li>
+          {
+            topCategories.map((cat) => (
+              <li>
+                <button
+                  type="button"
+                  class="filter-pill"
+                  aria-pressed="false"
+                  data-category-filter={cat.slug}
+                >
+                  {cat.label} ({cat.count})
+                </button>
+              </li>
+            ))
+          }
+        </ul>
+
+        <p id="archive-status" class="visually-hidden" aria-live="polite" data-archive-status>
+          Showing all {posts.length} articles.
+        </p>
+      </div>
+
+      <div data-archive-groups>
+        {
+          postsByYear.map(([year, yearPosts]) => (
+            <section class="year-group" data-year-group aria-labelledby={`year-${year}`}>
+              <h2 id={`year-${year}`} class="year-group__heading">
+                {year}
+              </h2>
+              <ul class="year-group__list" role="list">
+                {yearPosts.map((post) => {
+                  const searchable = [
+                    post.title,
+                    post.excerpt,
+                    post.category?.label ?? '',
+                    ...post.tags.map((t) => t.label),
+                  ]
+                    .join(' ')
+                    .toLowerCase();
+
+                  return (
+                    <li
+                      class="archive-item"
+                      data-archive-item
+                      data-category={post.category?.slug ?? ''}
+                      data-tags={post.tags.map((t) => t.slug).join(',')}
+                      data-search={searchable}
+                    >
+                      <PostCard post={post} headingLevel={3} />
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          ))
+        }
+      </div>
+
+      <div class="archive-empty" hidden data-archive-empty>
+        <p>No articles match your current filter. Try clearing the search or choosing “All”.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const searchInput = document.querySelector<HTMLInputElement>('[data-archive-search]');
+  const filterButtons = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('[data-category-filter]')
+  );
+  const yearGroups = Array.from(
+    document.querySelectorAll<HTMLElement>('[data-year-group]')
+  );
+  const countEl = document.querySelector<HTMLElement>('[data-archive-count]');
+  const statusEl = document.querySelector<HTMLElement>('[data-archive-status]');
+  const emptyEl = document.querySelector<HTMLElement>('[data-archive-empty]');
+
+  let activeCategory = 'all';
+
+  function applyFilters() {
+    const query = (searchInput?.value ?? '').trim().toLowerCase();
+    let totalVisible = 0;
+
+    for (const group of yearGroups) {
+      const items = Array.from(
+        group.querySelectorAll<HTMLElement>('[data-archive-item]')
+      );
+      let visibleInGroup = 0;
+
+      for (const item of items) {
+        const itemCategory = item.dataset.category ?? '';
+        const matchesCategory =
+          activeCategory === 'all' || itemCategory === activeCategory;
+
+        const matchesQuery =
+          query === '' || (item.dataset.search ?? '').includes(query);
+
+        const visible = matchesCategory && matchesQuery;
+        item.hidden = !visible;
+        if (visible) {
+          visibleInGroup += 1;
+          totalVisible += 1;
+        }
+      }
+
+      group.hidden = visibleInGroup === 0;
+    }
+
+    if (countEl) {
+      countEl.textContent = `(${totalVisible})`;
+    }
+    if (statusEl) {
+      statusEl.textContent = `Showing ${totalVisible} matching article${totalVisible === 1 ? '' : 's'}.`;
+    }
+    if (emptyEl) {
+      emptyEl.hidden = totalVisible > 0;
+    }
+  }
+
+  for (const button of filterButtons) {
+    button.addEventListener('click', () => {
+      activeCategory = button.dataset.categoryFilter ?? 'all';
+      for (const btn of filterButtons) {
+        btn.setAttribute('aria-pressed', btn === button ? 'true' : 'false');
+      }
+      applyFilters();
+    });
+  }
+
+  searchInput?.addEventListener('input', applyFilters);
+</script>

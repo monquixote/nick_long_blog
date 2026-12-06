@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../lib/site';
+---
+
+<BaseLayout
+  title={`Page Not Found | ${SITE.title}`}
+  description="The requested page could not be found."
+>
+  <section class="container--narrow page-section">
+    <header class="page-header">
+      <p class="hero__eyebrow">404</p>
+      <h1 class="page-header__title">Page not found</h1>
+      <p class="page-header__subtitle">
+        The page you were looking for doesn’t exist or may have moved.
+      </p>
+    </header>
+    <p>
+      Head back to <a href="/">all articles</a> or browse by{' '}
+      <a href="/categories/">categories</a>.
+    </p>
+  </section>
+</BaseLayout>

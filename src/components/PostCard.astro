@@ -1,0 +1,31 @@
+---
+import { formatMonthDay, formatShortDate, type PostSummary } from '../lib/posts';
+
+interface Props {
+  post: PostSummary;
+  headingLevel?: 2 | 3;
+  showFullDate?: boolean;
+}
+
+const { post, headingLevel = 2, showFullDate = false } = Astro.props;
+const Heading = headingLevel === 3 ? 'h3' : 'h2';
+const dateText = showFullDate ? formatShortDate(post.date) : formatMonthDay(post.date);
+---
+
+<article class="post-card">
+  <div class="post-meta">
+    <time datetime={post.date.toISOString()}>{dateText}</time>
+    {
+      post.category && (
+        <a href={`/categories/${post.category.slug}/`} class="category-pill">
+          {post.category.label}
+        </a>
+      )
+    }
+    <span>{post.readingTime} min read</span>
+  </div>
+  <Heading class="post-card__title">
+    <a href={post.url}>{post.title}</a>
+  </Heading>
+  <p class="post-card__excerpt">{post.excerpt}</p>
+</article>

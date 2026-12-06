@@ -1,0 +1,58 @@
+---
+import { Image } from 'astro:assets';
+import ThemeToggle from './ThemeToggle.astro';
+import { SITE } from '../lib/site';
+import photo from '../assets/photo.jpg';
+
+const pathname = Astro.url.pathname;
+
+const navItems = [
+  { label: 'Articles', href: '/', match: (p: string) => p === '/' },
+  {
+    label: 'Categories',
+    href: '/categories/',
+    match: (p: string) => p.startsWith('/categories/'),
+  },
+  { label: 'Tags', href: '/tags/', match: (p: string) => p.startsWith('/tags/') },
+  { label: 'About', href: '/about/', match: (p: string) => p === '/about/' },
+];
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a href="/" class="site-brand">
+      <Image
+        src={photo}
+        width={68}
+        height={68}
+        alt=""
+        class="site-brand__avatar"
+      />
+      <span class="site-brand__name">{SITE.author}</span>
+    </a>
+
+    <div class="site-header__actions">
+      <nav aria-label="Primary">
+        <ul class="site-nav__list">
+          {
+            navItems.map((item) => {
+              const active = item.match(pathname);
+              return (
+                <li>
+                  <a
+                    href={item.href}
+                    class="site-nav__link"
+                    aria-current={active ? 'page' : undefined}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              );
+            })
+          }
+        </ul>
+      </nav>
+      <ThemeToggle />
+    </div>
+  </div>
+</header>

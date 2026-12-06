@@ -1,0 +1,49 @@
+---
+import { Image } from 'astro:assets';
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import { SITE } from '../lib/site';
+import photo from '../assets/photo.jpg';
+
+const aboutEntry = await getEntry('pages', 'about');
+if (!aboutEntry) {
+  throw new Error('Missing src/content/pages/about.md');
+}
+
+const { Content } = await render(aboutEntry);
+---
+
+<BaseLayout
+  title={`${aboutEntry.data.title} | ${SITE.title}`}
+  description={`About ${SITE.author} — ${SITE.subtitle}`}
+  canonicalPath="/about/"
+>
+  <article class="container--narrow page-section">
+    <a href="/" class="back-link">
+      <span aria-hidden="true">←</span> All articles
+    </a>
+
+    <header class="article-header">
+      <div class="hero__grid">
+        <Image
+          src={photo}
+          width={224}
+          height={224}
+          fetchpriority="high"
+          alt={SITE.author}
+          class="hero__portrait"
+        />
+        <div class="hero__content">
+          <p class="hero__eyebrow">{SITE.subtitle}</p>
+          <h1 class="hero__title">{aboutEntry.data.title}</h1>
+          <SocialLinks />
+        </div>
+      </div>
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>
