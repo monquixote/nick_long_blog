@@ -20,7 +20,3 @@ It was based on the somewhat dodgy VBulletin and would often be riddled with bug
 With this in mind me and some geeky ex forumites took it upon ourselves to see if we couldn't knock up a better forum in a week, one that was run by the members, for the members, and do you know what, I think we've done a pretty good job.
 
 So it is my great pleasure to introduce to you: [www.thefretboard.co.uk](http://www.thefretboard.co.uk/)
-
-&nbsp;
-
-&nbsp;

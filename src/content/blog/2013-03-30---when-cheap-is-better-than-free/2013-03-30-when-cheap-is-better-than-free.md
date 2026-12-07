@@ -49,5 +49,3 @@ Some of my friends have questioned why I continue to pay for services like Dropb
 I did briefly consider that I might be being too cynical until I read the other big tech news this week. Sumly have been acquired by Yahoo for a large sum of money.
 
 The app is already being shut down.
-
-&nbsp;

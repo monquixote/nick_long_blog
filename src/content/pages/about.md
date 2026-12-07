@@ -14,4 +14,4 @@ Music is also a huge part of my life and I've played guitar and bass in bands si
 
 I'm a keen runner and find 10k through some mud the ultimate stress reliever.
 
-This site exists to collect together my writing and act as a hub for my varous projects. I don't actively update it so posts will be infrequent.
+This site exists to collect together my writing and act as a hub for my various projects. I don't actively update it so posts will be infrequent.
