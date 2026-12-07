@@ -19,6 +19,11 @@ const navItems = [
     match: (p: string) => p.startsWith('/categories/'),
   },
   { label: 'Tags', href: '/tags/', match: (p: string) => p.startsWith('/tags/') },
+  {
+    label: 'Projects',
+    href: '/projects/',
+    match: (p: string) => p === '/projects/',
+  },
   { label: 'About', href: '/about/', match: (p: string) => p === '/about/' },
 ];
 ---

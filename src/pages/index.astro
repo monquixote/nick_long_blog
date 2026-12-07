@@ -11,7 +11,7 @@ import {
 } from '../lib/posts';
 import { SITE, withBase } from '../lib/site';
 import photo from '../assets/photo.jpg';
-import latestHero from '../content/blog/2018-02-03---new-year-new-blog/1.jpg';
+import latestHero from '../content/blog/2026-12-07---newer-year-newer-blog/1.webp';
 
 const posts = await getPublishedPosts();
 const latestPost = posts[0];
@@ -43,8 +43,9 @@ const postsByYear = Array.from(
         <p class="hero__eyebrow">{SITE.subtitle}</p>
         <h1 class="hero__title">{SITE.author}</h1>
         <p class="hero__bio">
-          Software engineer and guitarist writing about technology, audio, music,
-          games, and the occasional side project.
+          Software engineer and musician writing about technology, audio,
+          electronic music, games, and{' '}
+          <a href={withBase('/projects/')}>side projects</a>.
         </p>
         <SocialLinks />
       </div>

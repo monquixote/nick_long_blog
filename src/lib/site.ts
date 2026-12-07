@@ -20,9 +20,9 @@ export const SITE = {
       icon: 'github',
     },
     {
-      label: 'Twitter',
-      href: 'https://twitter.com/monquixote',
-      icon: 'twitter',
+      label: 'YouTube',
+      href: 'https://www.youtube.com/@monquixote',
+      icon: 'youtube',
     },
     {
       label: 'LinkedIn',
