@@ -1,5 +1,5 @@
 ---
-import { SITE } from '../lib/site';
+import { SITE, withBase } from '../lib/site';
 
 interface Props {
   class?: string;
@@ -15,7 +15,7 @@ const { class: className } = Astro.props;
       return (
         <li>
           <a
-            href={item.href}
+            href={withBase(item.href)}
             class="social-links__link"
             aria-label={item.label}
             target={isExternal ? '_blank' : undefined}

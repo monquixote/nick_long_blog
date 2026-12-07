@@ -6,7 +6,7 @@ import {
   getPublishedPosts,
   type TaxonomyGroup,
 } from '../../lib/posts';
-import { SITE } from '../../lib/site';
+import { SITE, withBase } from '../../lib/site';
 
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();
@@ -31,7 +31,7 @@ const { category } = Astro.props;
   canonicalPath={`/categories/${category.slug}/`}
 >
   <section class="container--narrow page-section">
-    <a href="/categories/" class="back-link">
+    <a href={withBase('/categories/')} class="back-link">
       <span aria-hidden="true">←</span> All categories
     </a>
 

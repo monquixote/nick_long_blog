@@ -39,5 +39,5 @@ The folder suffix after `---` determines the post URL (`https://nick-long.com/yo
 
 ## Deployment
 
-- **GitHub Pages:** [.github/workflows/deploy.yml](.github/workflows/deploy.yml) automatically builds and deploys `dist/` on pushes to `master`, with `public/CNAME` preserving the `nick-long.com` custom domain.
+- **GitHub Pages:** [.github/workflows/deploy.yml](.github/workflows/deploy.yml) automatically builds and deploys `dist/` on pushes to `master`. `actions/configure-pages` sets `SITE_URL` and `BASE_PATH` automatically so the site works at `https://monquixote.github.io/nick_long_blog/` by default and switches to `/` automatically once `nick-long.com` is configured in **Settings → Pages → Custom domain**.
 - **Netlify / Cloudflare Pages:** Build command `npm run build`, publish directory `dist`.

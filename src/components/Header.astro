@@ -1,10 +1,15 @@
 ---
 import { Image } from 'astro:assets';
 import ThemeToggle from './ThemeToggle.astro';
-import { SITE } from '../lib/site';
+import { SITE, withBase } from '../lib/site';
 import photo from '../assets/photo.jpg';
 
-const pathname = Astro.url.pathname;
+const basePrefix = import.meta.env.BASE_URL.replace(/\/$/, '');
+const rawPathname = Astro.url.pathname;
+const pathname =
+  basePrefix && rawPathname.startsWith(basePrefix)
+    ? rawPathname.slice(basePrefix.length) || '/'
+    : rawPathname;
 
 const navItems = [
   { label: 'Articles', href: '/', match: (p: string) => p === '/' },
@@ -20,7 +25,7 @@ const navItems = [
 
 <header class="site-header">
   <div class="container site-header__inner">
-    <a href="/" class="site-brand">
+    <a href={withBase('/')} class="site-brand">
       <Image
         src={photo}
         width={68}
@@ -40,7 +45,7 @@ const navItems = [
               return (
                 <li>
                   <a
-                    href={item.href}
+                    href={withBase(item.href)}
                     class="site-nav__link"
                     aria-current={active ? 'page' : undefined}
                   >

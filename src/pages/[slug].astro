@@ -4,7 +4,7 @@ import { render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SocialLinks from '../components/SocialLinks.astro';
 import { formatShortDate, getPublishedPosts, type PostSummary } from '../lib/posts';
-import { SITE } from '../lib/site';
+import { SITE, withBase } from '../lib/site';
 import photo from '../assets/photo.jpg';
 
 export async function getStaticPaths() {
@@ -37,7 +37,7 @@ const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
   ogType="article"
 >
   <article class="container--narrow page-section">
-    <a href="/" class="back-link">
+    <a href={withBase('/')} class="back-link">
       <span aria-hidden="true">←</span> All articles
     </a>
 
@@ -45,7 +45,7 @@ const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
       <div class="post-meta">
         {
           post.category && (
-            <a href={`/categories/${post.category.slug}/`} class="category-pill">
+            <a href={withBase(`/categories/${post.category.slug}/`)} class="category-pill">
               {post.category.label}
             </a>
           )
@@ -84,7 +84,7 @@ const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
         <ul class="tag-list" role="list" aria-label="Article tags">
           {post.tags.map((tag) => (
             <li>
-              <a href={`/tags/${tag.slug}/`} class="tag-chip">
+              <a href={withBase(`/tags/${tag.slug}/`)} class="tag-chip">
                 #{tag.label}
               </a>
             </li>
@@ -112,7 +112,7 @@ const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
       (newerPost || olderPost) && (
         <nav class="adjacent-nav" aria-label="Adjacent articles">
           {olderPost ? (
-            <a href={olderPost.url} class="adjacent-nav__card">
+            <a href={withBase(olderPost.url)} class="adjacent-nav__card">
               <span class="adjacent-nav__label">← Older article</span>
               <span class="adjacent-nav__title">{olderPost.title}</span>
             </a>
@@ -120,7 +120,7 @@ const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
             <div />
           )}
           {newerPost && (
-            <a href={newerPost.url} class="adjacent-nav__card adjacent-nav__card--next">
+            <a href={withBase(newerPost.url)} class="adjacent-nav__card adjacent-nav__card--next">
               <span class="adjacent-nav__label">Newer article →</span>
               <span class="adjacent-nav__title">{newerPost.title}</span>
             </a>

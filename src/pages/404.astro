@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE } from '../lib/site';
+import { SITE, withBase } from '../lib/site';
 ---
 
 <BaseLayout
@@ -16,8 +16,8 @@ import { SITE } from '../lib/site';
       </p>
     </header>
     <p>
-      Head back to <a href="/">all articles</a> or browse by{' '}
-      <a href="/categories/">categories</a>.
+      Head back to <a href={withBase('/')}>all articles</a> or browse by{' '}
+      <a href={withBase('/categories/')}>categories</a>.
     </p>
   </section>
 </BaseLayout>

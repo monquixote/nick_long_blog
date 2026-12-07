@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import { getEntry, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SocialLinks from '../components/SocialLinks.astro';
-import { SITE } from '../lib/site';
+import { SITE, withBase } from '../lib/site';
 import photo from '../assets/photo.jpg';
 
 const aboutEntry = await getEntry('pages', 'about');
@@ -20,7 +20,7 @@ const { Content } = await render(aboutEntry);
   canonicalPath="/about/"
 >
   <article class="container--narrow page-section">
-    <a href="/" class="back-link">
+    <a href={withBase('/')} class="back-link">
       <span aria-hidden="true">←</span> All articles
     </a>
 

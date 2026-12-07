@@ -9,7 +9,7 @@ import {
   getPublishedPosts,
   type PostSummary,
 } from '../lib/posts';
-import { SITE } from '../lib/site';
+import { SITE, withBase } from '../lib/site';
 import photo from '../assets/photo.jpg';
 import latestHero from '../content/blog/2018-02-03---new-year-new-blog/1.jpg';
 
@@ -66,7 +66,7 @@ const postsByYear = Array.from(
                 </time>
                 {latestPost.category && (
                   <a
-                    href={`/categories/${latestPost.category.slug}/`}
+                    href={withBase(`/categories/${latestPost.category.slug}/`)}
                     class="category-pill"
                   >
                     {latestPost.category.label}
@@ -75,14 +75,14 @@ const postsByYear = Array.from(
                 <span>{latestPost.readingTime} min read</span>
               </div>
               <h2 class="featured-card__title">
-                <a href={latestPost.url}>{latestPost.title}</a>
+                <a href={withBase(latestPost.url)}>{latestPost.title}</a>
               </h2>
               <p class="featured-card__excerpt">{latestPost.excerpt}</p>
-              <a href={latestPost.url} class="featured-card__cta">
+              <a href={withBase(latestPost.url)} class="featured-card__cta">
                 Read article <span aria-hidden="true">→</span>
               </a>
             </div>
-            <a href={latestPost.url} class="featured-card__media" tabindex="-1" aria-hidden="true">
+            <a href={withBase(latestPost.url)} class="featured-card__media" tabindex="-1" aria-hidden="true">
               <Image
                 src={latestHero}
                 width={560}

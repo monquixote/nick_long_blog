@@ -1,6 +1,6 @@
 import rss from '@astrojs/rss';
 import { getPublishedPosts } from '../lib/posts';
-import { SITE } from '../lib/site';
+import { SITE, withBase } from '../lib/site';
 
 export async function GET(context) {
   const posts = await getPublishedPosts();
@@ -13,7 +13,7 @@ export async function GET(context) {
       title: post.title,
       pubDate: post.date,
       description: post.excerpt,
-      link: post.url,
+      link: withBase(post.url),
     })),
   });
 }

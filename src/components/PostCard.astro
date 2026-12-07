@@ -1,5 +1,6 @@
 ---
 import { formatMonthDay, formatShortDate, type PostSummary } from '../lib/posts';
+import { withBase } from '../lib/site';
 
 interface Props {
   post: PostSummary;
@@ -17,7 +18,7 @@ const dateText = showFullDate ? formatShortDate(post.date) : formatMonthDay(post
     <time datetime={post.date.toISOString()}>{dateText}</time>
     {
       post.category && (
-        <a href={`/categories/${post.category.slug}/`} class="category-pill">
+        <a href={withBase(`/categories/${post.category.slug}/`)} class="category-pill">
           {post.category.label}
         </a>
       )
@@ -25,7 +26,7 @@ const dateText = showFullDate ? formatShortDate(post.date) : formatMonthDay(post
     <span>{post.readingTime} min read</span>
   </div>
   <Heading class="post-card__title">
-    <a href={post.url}>{post.title}</a>
+    <a href={withBase(post.url)}>{post.title}</a>
   </Heading>
   <p class="post-card__excerpt">{post.excerpt}</p>
 </article>
