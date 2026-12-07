@@ -26,7 +26,7 @@ The reason I use so many Google services is that they are so frequently an unas
 
 ## At What Price Free?
 
-<img class="alignnone" alt="" src="http://agbeat.com/wp-content/uploads/2013/02/posterous1.jpg" width="780" height="433" />
+
 
 I used to write this blog on a site called Posterous which was a really great platform with the nice twist of allowing you to blog by e-mailing them whereupon lots of clever code would format your ramblings into a nice looking blog post. Like many web start ups Posterous apparently had no business model whatsoever. In the face of this they did what all startups want to do and got bought by one of the big boys. In this instance Twitter who promptly shut them down.
 
@@ -36,7 +36,7 @@ I shouldn't be surprised after all as I mentioned in the first paragraph I was a
 
 ## Feedly Falls Flat
 
-<img class="alignnone" alt="" src="https://twimg0-a.akamaihd.net/profile_images/2620701928/2lvajmuqei8a0xmf9n1u.png" width="500" height="500" />
+
 
 Hunting around for a new provider for my Reader I saw a great number of recommendations for Feedly. Pretty as this site undoubtedly is (I do have some technical misgivings I shall share in a future post) I can't bring myself to use it because it offers no obvious business model and currently lacks a premium offering. This means that at some point in the future they are going to start charging an as yet unknown amount, or will shut down through acquisition, or just burning though their VP money.
 

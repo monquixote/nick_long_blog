@@ -35,6 +35,40 @@ const CORE_CATEGORIES = new Set([
   'link',
 ]);
 
+const CATEGORY_MAP: Record<string, string> = {
+  links: 'link',
+  linux: 'technology',
+  ubuntu: 'technology',
+  xubuntu: 'technology',
+  'eee-pc': 'technology',
+  'windows-7': 'technology',
+  'windows-xp': 'technology',
+  laptop: 'technology',
+  geeky: 'technology',
+  firefox: 'technology',
+  'blu-ray': 'technology',
+  hd: 'technology',
+  'hd-dvd': 'technology',
+  drm: 'technology',
+  'data-protection': 'technology',
+  'online-security': 'technology',
+  'how-to': 'technology',
+  camera: 'technology',
+  photography: 'technology',
+  microsoft: 'technology',
+  kde: 'technology',
+  'open-source': 'technology',
+  bbc: 'technology',
+  iplayer: 'technology',
+};
+
+const TAG_ALIASES: Record<string, string> = {
+  reviews: 'review',
+  book: 'books',
+  links: 'link',
+  'playstation-3': 'ps3',
+};
+
 const ACRONYMS: Record<string, string> = {
   ps3: 'PS3',
   drm: 'DRM',
@@ -179,19 +213,25 @@ export function getPostCategory(entry: CollectionEntry<'blog'>): TaxonomyTerm | 
   }
 
   if (categories && categories.length > 0) {
-    const nonUncategorized = categories.filter(
-      (c) => c.trim().toLowerCase() !== 'uncategorized'
-    );
-    const coreMatch = nonUncategorized.find((c) =>
-      CORE_CATEGORIES.has(slugifyTaxonomy(c))
-    );
-    const chosen = coreMatch ?? nonUncategorized[0];
-    if (chosen) {
-      const slug = slugifyTaxonomy(chosen);
-      if (slug) {
+    const slugs = categories
+      .filter((c) => c.trim().toLowerCase() !== 'uncategorized')
+      .map((c) => slugifyTaxonomy(c))
+      .filter(Boolean);
+
+    const coreMatch = slugs.find((s) => CORE_CATEGORIES.has(s));
+    if (coreMatch) {
+      return {
+        slug: coreMatch,
+        label: formatTaxonomyLabel(coreMatch),
+      };
+    }
+
+    for (const s of slugs) {
+      const mapped = CATEGORY_MAP[s];
+      if (mapped) {
         return {
-          slug,
-          label: formatTaxonomyLabel(chosen),
+          slug: mapped,
+          label: formatTaxonomyLabel(mapped),
         };
       }
     }
@@ -208,14 +248,15 @@ export function getPostTags(
   const result: TaxonomyTerm[] = [];
 
   for (const raw of entry.data.tags ?? []) {
-    const slug = slugifyTaxonomy(raw);
+    const baseSlug = slugifyTaxonomy(raw);
+    const slug = TAG_ALIASES[baseSlug] ?? baseSlug;
     if (!slug || seen.has(slug)) {
       continue;
     }
     seen.add(slug);
     result.push({
       slug,
-      label: formatTaxonomyLabel(raw),
+      label: formatTaxonomyLabel(slug),
     });
   }
 
@@ -223,14 +264,15 @@ export function getPostTags(
     if (raw.trim().toLowerCase() === 'uncategorized') {
       continue;
     }
-    const slug = slugifyTaxonomy(raw);
+    const baseSlug = slugifyTaxonomy(raw);
+    const slug = TAG_ALIASES[baseSlug] ?? baseSlug;
     if (!slug || slug === primaryCategorySlug || seen.has(slug)) {
       continue;
     }
     seen.add(slug);
     result.push({
       slug,
-      label: formatTaxonomyLabel(raw),
+      label: formatTaxonomyLabel(slug),
     });
   }
 

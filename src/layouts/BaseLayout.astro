@@ -1,7 +1,9 @@
 ---
+import { getImage } from 'astro:assets';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE } from '../lib/site';
+import photo from '../assets/photo.jpg';
 import '../styles/global.css';
 
 interface Props {
@@ -9,6 +11,7 @@ interface Props {
   description?: string;
   canonicalPath?: string;
   ogType?: 'website' | 'article';
+  ogImage?: string;
 }
 
 const {
@@ -16,9 +19,12 @@ const {
   description = SITE.description,
   canonicalPath = Astro.url.pathname,
   ogType = 'website',
+  ogImage,
 } = Astro.props;
 
 const canonicalUrl = new URL(canonicalPath, SITE.url).toString();
+const fallbackOg = await getImage({ src: photo, width: 800, format: 'jpeg' });
+const ogImageUrl = new URL(ogImage ?? fallbackOg.src, SITE.url).toString();
 ---
 
 <!doctype html>
@@ -46,6 +52,12 @@ const canonicalUrl = new URL(canonicalPath, SITE.url).toString();
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content={SITE.title} />
+    <meta property="og:image" content={ogImageUrl} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
 
     <link
       rel="alternate"

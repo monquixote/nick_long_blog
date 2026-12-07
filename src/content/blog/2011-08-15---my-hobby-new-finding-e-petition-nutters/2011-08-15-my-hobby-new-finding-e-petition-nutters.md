@@ -15,88 +15,44 @@ blogger_permalink:
 categories:
   - Uncategorized
 ---
-<div>
-  <div>
-    It's a simple game browse through the petitions with only one vote and enjoy some unfiltered ALL CAPS insanity. 
-  </div></p> 
-  
-  <div>
-    Tax free armour:
-  </div>
-  
-  <div>
-    <a href="http://epetitions.direct.gov.uk/petitions/1520">http://epetitions.direct.gov.uk/petitions/1520</a>
-  </div></p> 
-  
-  <div>
-    Ban Cash:
-  </div>
-  
-  <div>
-    <a href="http://epetitions.direct.gov.uk/petitions/1601">http://epetitions.direct.gov.uk/petitions/1601</a>
-  </div></p> 
-  
-  <div>
-    Huge taxes on paint:
-  </div>
-  
-  <div>
-    <a href="http://epetitions.direct.gov.uk/petitions/2039">http://epetitions.direct.gov.uk/petitions/2039</a>
-  </div></p> 
-  
-  <div>
-    Revert decimalisation of currency:
-  </div>
-  
-  <div>
-    <a href="http://epetitions.direct.gov.uk/petitions/3445">http://epetitions.direct.gov.uk/petitions/3445</a>
-  </div></p> 
-  
-  <div>
-    Tax Fridges to combat obesity:
-  </div>
-  
-  <div>
-    <a href="http://epetitions.direct.gov.uk/petitions/3515">http://epetitions.direct.gov.uk/petitions/3515</a>
-  </div></p> 
-  
-  <div>
-    Drop flowers on countries we are at war with:
-  </div>
-  
-  <div>
-    <a href="http://epetitions.direct.gov.uk/petitions/5460">http://epetitions.direct.gov.uk/petitions/5460</a>
-  </div></p> 
-  
-  <div>
-    Age of consent and marriage raised to 25 
-  </div>
-  
-  <div>
-    <a href="http://epetitions.direct.gov.uk/petitions/5698">http://epetitions.direct.gov.uk/petitions/5698</a>
-  </div></p> 
-  
-  <div>
-    Paint criminals green
-  </div>
-  
-  <div>
-    <a href="http://epetitions.direct.gov.uk/petitions/7264">http://epetitions.direct.gov.uk/petitions/7264</a>
-  </div></p> 
-  
-  <div>
-    Awareness of one punch ninja death strikes:
-  </div>
-  
-  <div>
-    <a href="http://epetitions.direct.gov.uk/petitions/5092">http://epetitions.direct.gov.uk/petitions/5092</a>
-  </div></p> 
-  
-  <div>
-    Finally this one is so insane I don't even understand it:
-  </div>
-  
-  <div>
-    <a href="http://epetitions.direct.gov.uk/petitions/4441">http://epetitions.direct.gov.uk/petitions/4441</a>
-  </div>
-</div>
+It's a simple game browse through the petitions with only one vote and enjoy some unfiltered ALL CAPS insanity. 
+
+Tax free armour:
+
+<a href="http://epetitions.direct.gov.uk/petitions/1520">http://epetitions.direct.gov.uk/petitions/1520</a>
+
+Ban Cash:
+
+<a href="http://epetitions.direct.gov.uk/petitions/1601">http://epetitions.direct.gov.uk/petitions/1601</a>
+
+Huge taxes on paint:
+
+<a href="http://epetitions.direct.gov.uk/petitions/2039">http://epetitions.direct.gov.uk/petitions/2039</a>
+
+Revert decimalisation of currency:
+
+<a href="http://epetitions.direct.gov.uk/petitions/3445">http://epetitions.direct.gov.uk/petitions/3445</a>
+
+Tax Fridges to combat obesity:
+
+<a href="http://epetitions.direct.gov.uk/petitions/3515">http://epetitions.direct.gov.uk/petitions/3515</a>
+
+Drop flowers on countries we are at war with:
+
+<a href="http://epetitions.direct.gov.uk/petitions/5460">http://epetitions.direct.gov.uk/petitions/5460</a>
+
+Age of consent and marriage raised to 25 
+
+<a href="http://epetitions.direct.gov.uk/petitions/5698">http://epetitions.direct.gov.uk/petitions/5698</a>
+
+Paint criminals green
+
+<a href="http://epetitions.direct.gov.uk/petitions/7264">http://epetitions.direct.gov.uk/petitions/7264</a>
+
+Awareness of one punch ninja death strikes:
+
+<a href="http://epetitions.direct.gov.uk/petitions/5092">http://epetitions.direct.gov.uk/petitions/5092</a>
+
+Finally this one is so insane I don't even understand it:
+
+<a href="http://epetitions.direct.gov.uk/petitions/4441">http://epetitions.direct.gov.uk/petitions/4441</a>

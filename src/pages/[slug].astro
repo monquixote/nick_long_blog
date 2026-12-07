@@ -26,7 +26,8 @@ interface Props {
 }
 
 const { post, newerPost, olderPost } = Astro.props;
-const { Content } = await render(post.entry);
+const { Content, headings } = await render(post.entry);
+const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
 ---
 
 <BaseLayout
@@ -54,6 +55,25 @@ const { Content } = await render(post.entry);
       </div>
       <h1 class="article-header__title">{post.title}</h1>
     </header>
+
+    {
+      tocHeadings.length >= 3 && (
+        <nav class="toc" aria-labelledby="toc-title">
+          <p id="toc-title" class="toc__title">
+            On this page
+          </p>
+          <ul class="toc__list" role="list">
+            {tocHeadings.map((h) => (
+              <li class:list={['toc__item', h.depth === 3 && 'toc__item--sub']}>
+                <a href={`#${h.slug}`} class="toc__link">
+                  {h.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
 
     <div class="prose">
       <Content />

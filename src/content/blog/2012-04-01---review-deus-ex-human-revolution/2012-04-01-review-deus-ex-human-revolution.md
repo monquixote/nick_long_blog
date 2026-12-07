@@ -42,7 +42,7 @@ tags:
   ![](./media_httpi19photobuc_mAtdF.jpg.scaled500.jpg)
   
   
-  The game develops a great sense of place and mood. The city levels are small and densely packed meaning you don't end up trudging for miles between missions and the newspapers and ambient conversations update to reflect what's going on in the game. When hacking it's great to stumble on petty email squabbles between NPCs. It helps that the side quests are generally consequential and tied to the main plot (rather than the typical meaningless <a>fetch quests</a>). By completing them you learn more about the protagonists back story and expand the world. 
+  The game develops a great sense of place and mood. The city levels are small and densely packed meaning you don't end up trudging for miles between missions and the newspapers and ambient conversations update to reflect what's going on in the game. When hacking it's great to stumble on petty email squabbles between NPCs. It helps that the side quests are generally consequential and tied to the main plot (rather than the typical meaningless fetch quests). By completing them you learn more about the protagonists back story and expand the world. 
   
   ## The Bad Bits
   It alas this review can't be a total love fest so I do have a couple of things to bitch about: 

@@ -11,11 +11,12 @@ import {
 } from '../lib/posts';
 import { SITE } from '../lib/site';
 import photo from '../assets/photo.jpg';
+import latestHero from '../content/blog/2018-02-03---new-year-new-blog/1.jpg';
 
 const posts = await getPublishedPosts();
 const latestPost = posts[0];
+const earlierCount = Math.max(0, posts.length - (latestPost ? 1 : 0));
 const categories = getAllCategories(posts);
-const topCategories = categories.slice(0, 7);
 
 const postsByYear = Array.from(
   posts.reduce((acc, post) => {
@@ -57,27 +58,37 @@ const postsByYear = Array.from(
           <p id="latest-heading" class="section-kicker">
             Latest article
           </p>
-          <article class="featured-card">
-            <div class="post-meta">
-              <time datetime={latestPost.date.toISOString()}>
-                {formatShortDate(latestPost.date)}
-              </time>
-              {latestPost.category && (
-                <a
-                  href={`/categories/${latestPost.category.slug}/`}
-                  class="category-pill"
-                >
-                  {latestPost.category.label}
-                </a>
-              )}
-              <span>{latestPost.readingTime} min read</span>
+          <article class="featured-card featured-card--with-media">
+            <div class="featured-card__body">
+              <div class="post-meta">
+                <time datetime={latestPost.date.toISOString()}>
+                  {formatShortDate(latestPost.date)}
+                </time>
+                {latestPost.category && (
+                  <a
+                    href={`/categories/${latestPost.category.slug}/`}
+                    class="category-pill"
+                  >
+                    {latestPost.category.label}
+                  </a>
+                )}
+                <span>{latestPost.readingTime} min read</span>
+              </div>
+              <h2 class="featured-card__title">
+                <a href={latestPost.url}>{latestPost.title}</a>
+              </h2>
+              <p class="featured-card__excerpt">{latestPost.excerpt}</p>
+              <a href={latestPost.url} class="featured-card__cta">
+                Read article <span aria-hidden="true">→</span>
+              </a>
             </div>
-            <h2 class="featured-card__title">
-              <a href={latestPost.url}>{latestPost.title}</a>
-            </h2>
-            <p class="featured-card__excerpt">{latestPost.excerpt}</p>
-            <a href={latestPost.url} class="featured-card__cta">
-              Read article <span aria-hidden="true">→</span>
+            <a href={latestPost.url} class="featured-card__media" tabindex="-1" aria-hidden="true">
+              <Image
+                src={latestHero}
+                width={560}
+                alt=""
+                class="featured-card__image"
+              />
             </a>
           </article>
         </div>
@@ -90,9 +101,9 @@ const postsByYear = Array.from(
       <div class="archive-controls">
         <div class="archive-controls__top">
           <h2 id="archive-heading" class="archive-controls__heading">
-            All articles
+            Archive
             <span class="archive-controls__count" data-archive-count>
-              ({posts.length})
+              ({earlierCount} earlier)
             </span>
           </h2>
 
@@ -123,7 +134,7 @@ const postsByYear = Array.from(
             </button>
           </li>
           {
-            topCategories.map((cat) => (
+            categories.map((cat) => (
               <li>
                 <button
                   type="button"
@@ -138,44 +149,76 @@ const postsByYear = Array.from(
           }
         </ul>
 
+        <nav class="year-nav" aria-label="Jump to year" data-year-nav>
+          <span class="year-nav__label">Jump to year</span>
+          <ul class="year-nav__list" role="list">
+            {
+              postsByYear.map(([year, yearPosts]) => {
+                const isOnlyFeaturedYear =
+                  yearPosts.length === 1 && yearPosts[0].slug === latestPost?.slug;
+                return (
+                  <li data-year-link-item={String(year)} hidden={isOnlyFeaturedYear}>
+                    <a href={`#year-${year}`} class="year-nav__link">
+                      {year}
+                    </a>
+                  </li>
+                );
+              })
+            }
+          </ul>
+        </nav>
+
         <p id="archive-status" class="visually-hidden" aria-live="polite" data-archive-status>
-          Showing all {posts.length} articles.
+          Showing {earlierCount} earlier articles.
         </p>
       </div>
 
-      <div data-archive-groups>
+      <div data-archive-groups data-earlier-count={String(earlierCount)}>
         {
-          postsByYear.map(([year, yearPosts]) => (
-            <section class="year-group" data-year-group aria-labelledby={`year-${year}`}>
-              <h2 id={`year-${year}`} class="year-group__heading">
-                {year}
-              </h2>
-              <ul class="year-group__list" role="list">
-                {yearPosts.map((post) => {
-                  const searchable = [
-                    post.title,
-                    post.excerpt,
-                    post.category?.label ?? '',
-                    ...post.tags.map((t) => t.label),
-                  ]
-                    .join(' ')
-                    .toLowerCase();
+          postsByYear.map(([year, yearPosts]) => {
+            const isOnlyFeaturedYear =
+              yearPosts.length === 1 && yearPosts[0].slug === latestPost?.slug;
+            return (
+              <section
+                class="year-group"
+                data-year-group={String(year)}
+                data-featured-year={isOnlyFeaturedYear ? 'true' : undefined}
+                hidden={isOnlyFeaturedYear}
+                aria-labelledby={`year-${year}`}
+              >
+                <h2 id={`year-${year}`} class="year-group__heading">
+                  {year}
+                </h2>
+                <ul class="year-group__list" role="list">
+                  {yearPosts.map((post) => {
+                    const isFeatured = post.slug === latestPost?.slug;
+                    const searchable = [
+                      post.title,
+                      post.excerpt,
+                      post.category?.label ?? '',
+                      ...post.tags.map((t) => t.label),
+                    ]
+                      .join(' ')
+                      .toLowerCase();
 
-                  return (
-                    <li
-                      class="archive-item"
-                      data-archive-item
-                      data-category={post.category?.slug ?? ''}
-                      data-tags={post.tags.map((t) => t.slug).join(',')}
-                      data-search={searchable}
-                    >
-                      <PostCard post={post} headingLevel={3} />
-                    </li>
-                  );
-                })}
-              </ul>
-            </section>
-          ))
+                    return (
+                      <li
+                        class="archive-item"
+                        data-archive-item
+                        data-featured-item={isFeatured ? 'true' : undefined}
+                        hidden={isFeatured}
+                        data-category={post.category?.slug ?? ''}
+                        data-tags={post.tags.map((t) => t.slug).join(',')}
+                        data-search={searchable}
+                      >
+                        <PostCard post={post} headingLevel={3} />
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            );
+          })
         }
       </div>
 
@@ -194,27 +237,41 @@ const postsByYear = Array.from(
   const yearGroups = Array.from(
     document.querySelectorAll<HTMLElement>('[data-year-group]')
   );
+  const yearLinkItems = Array.from(
+    document.querySelectorAll<HTMLElement>('[data-year-link-item]')
+  );
+  const yearNav = document.querySelector<HTMLElement>('[data-year-nav]');
+  const groupsContainer = document.querySelector<HTMLElement>('[data-archive-groups]');
   const countEl = document.querySelector<HTMLElement>('[data-archive-count]');
   const statusEl = document.querySelector<HTMLElement>('[data-archive-status]');
   const emptyEl = document.querySelector<HTMLElement>('[data-archive-empty]');
 
+  const earlierCount = Number(groupsContainer?.dataset.earlierCount ?? '0');
   let activeCategory = 'all';
 
   function applyFilters() {
     const query = (searchInput?.value ?? '').trim().toLowerCase();
+    const isFiltered = activeCategory !== 'all' || query !== '';
     let totalVisible = 0;
+    const visibleYears = new Set<string>();
 
     for (const group of yearGroups) {
+      const year = group.dataset.yearGroup ?? '';
       const items = Array.from(
         group.querySelectorAll<HTMLElement>('[data-archive-item]')
       );
       let visibleInGroup = 0;
 
       for (const item of items) {
+        const isFeatured = item.dataset.featuredItem === 'true';
+        if (!isFiltered && isFeatured) {
+          item.hidden = true;
+          continue;
+        }
+
         const itemCategory = item.dataset.category ?? '';
         const matchesCategory =
           activeCategory === 'all' || itemCategory === activeCategory;
-
         const matchesQuery =
           query === '' || (item.dataset.search ?? '').includes(query);
 
@@ -226,14 +283,32 @@ const postsByYear = Array.from(
         }
       }
 
-      group.hidden = visibleInGroup === 0;
+      const hideGroup =
+        visibleInGroup === 0 || (!isFiltered && group.dataset.featuredYear === 'true');
+      group.hidden = hideGroup;
+      if (!hideGroup && year) {
+        visibleYears.add(year);
+      }
+    }
+
+    for (const linkItem of yearLinkItems) {
+      const yr = linkItem.dataset.yearLinkItem ?? '';
+      linkItem.hidden = !visibleYears.has(yr);
+    }
+
+    if (yearNav) {
+      yearNav.hidden = visibleYears.size === 0;
     }
 
     if (countEl) {
-      countEl.textContent = `(${totalVisible})`;
+      countEl.textContent = isFiltered
+        ? `(${totalVisible} matching)`
+        : `(${earlierCount} earlier)`;
     }
     if (statusEl) {
-      statusEl.textContent = `Showing ${totalVisible} matching article${totalVisible === 1 ? '' : 's'}.`;
+      statusEl.textContent = isFiltered
+        ? `Showing ${totalVisible} matching article${totalVisible === 1 ? '' : 's'}.`
+        : `Showing ${earlierCount} earlier articles.`;
     }
     if (emptyEl) {
       emptyEl.hidden = totalVisible > 0;
