@@ -11,17 +11,19 @@ const blog = defineCollection({
       return dir.includes('---') ? dir.split('---')[1] : dir.replace(/\.md$/, '');
     },
   }),
-  schema: z.object({
-    title: z.string(),
-    date: z.coerce.date(),
-    description: z.string().optional(),
-    category: z.union([z.string(), z.array(z.string())]).optional(),
-    categories: z.array(z.string()).optional(),
-    tags: z.array(z.string()).optional(),
-    draft: z.boolean().optional().default(false),
-    layout: z.string().optional(),
-    permalink: z.string().optional(),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      date: z.coerce.date(),
+      description: z.string().optional(),
+      heroImage: image().optional(),
+      category: z.union([z.string(), z.array(z.string())]).optional(),
+      categories: z.array(z.string()).optional(),
+      tags: z.array(z.string()).optional(),
+      draft: z.boolean().optional().default(false),
+      layout: z.string().optional(),
+      permalink: z.string().optional(),
+    }),
 });
 
 const pages = defineCollection({

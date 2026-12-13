@@ -1,4 +1,9 @@
+import type { ImageMetadata } from 'astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
+
+const blogImages = import.meta.glob<{ default: ImageMetadata }>(
+  '../content/blog/**/*.{jpg,jpeg,png,webp,avif,gif}'
+);
 
 export interface TaxonomyTerm {
   slug: string;
@@ -277,6 +282,47 @@ export function getPostTags(
   }
 
   return result;
+}
+
+export async function getPostHeroImage(
+  entry: CollectionEntry<'blog'>
+): Promise<ImageMetadata | null> {
+  if (entry.data.heroImage) {
+    return entry.data.heroImage;
+  }
+
+  const body = entry.body ?? '';
+  if (!body || !entry.filePath) {
+    return null;
+  }
+
+  const normalizedPath = entry.filePath
+    .replace(/\\/g, '/')
+    .replace(/^\.\//, '')
+    .replace(/^src\//, '');
+  const lastSlash = normalizedPath.lastIndexOf('/');
+  const postDir = lastSlash >= 0 ? normalizedPath.slice(0, lastSlash) : '';
+  if (!postDir) {
+    return null;
+  }
+
+  const imageRegex = /!\[[^\]]*\]\(\s*([^)\s]+)(?:\s+["'][^"']*["'])?\s*\)/g;
+  for (const match of body.matchAll(imageRegex)) {
+    const rawTarget = match[1];
+    if (!rawTarget || /^(?:https?:)?\/\/|^\/|^data:/i.test(rawTarget)) {
+      continue;
+    }
+
+    const cleanTarget = rawTarget.replace(/^\.\//, '');
+    const key = `../${postDir}/${cleanTarget}`;
+    const loader = blogImages[key];
+    if (loader) {
+      const mod = await loader();
+      return mod.default;
+    }
+  }
+
+  return null;
 }
 
 export async function getPublishedPosts(): Promise<PostSummary[]> {

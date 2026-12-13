@@ -6,15 +6,16 @@ import SocialLinks from '../components/SocialLinks.astro';
 import {
   formatShortDate,
   getAllCategories,
+  getPostHeroImage,
   getPublishedPosts,
   type PostSummary,
 } from '../lib/posts';
 import { SITE, withBase } from '../lib/site';
 import photo from '../assets/photo.jpg';
-import latestHero from '../content/blog/2026-12-07---newer-year-newer-blog/1.webp';
 
 const posts = await getPublishedPosts();
 const latestPost = posts[0];
+const latestHero = latestPost ? await getPostHeroImage(latestPost.entry) : null;
 const earlierCount = Math.max(0, posts.length - (latestPost ? 1 : 0));
 const categories = getAllCategories(posts);
 
@@ -59,7 +60,7 @@ const postsByYear = Array.from(
           <p id="latest-heading" class="section-kicker">
             Latest article
           </p>
-          <article class="featured-card featured-card--with-media">
+          <article class:list={['featured-card', latestHero && 'featured-card--with-media']}>
             <div class="featured-card__body">
               <div class="post-meta">
                 <time datetime={latestPost.date.toISOString()}>
@@ -83,14 +84,18 @@ const postsByYear = Array.from(
                 Read article <span aria-hidden="true">→</span>
               </a>
             </div>
-            <a href={withBase(latestPost.url)} class="featured-card__media" tabindex="-1" aria-hidden="true">
-              <Image
-                src={latestHero}
-                width={560}
-                alt=""
-                class="featured-card__image"
-              />
-            </a>
+            {
+              latestHero && (
+                <a href={withBase(latestPost.url)} class="featured-card__media" tabindex="-1" aria-hidden="true">
+                  <Image
+                    src={latestHero}
+                    width={560}
+                    alt=""
+                    class="featured-card__image"
+                  />
+                </a>
+              )
+            }
           </article>
         </div>
       </section>
